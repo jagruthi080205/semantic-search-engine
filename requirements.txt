@@ -1,0 +1,16 @@
+# Core Machine Learning & Embeddings
+sentence-transformers>=3.0.0
+torch
+transformers
+
+# Vector Database
+chromadb>=0.5.0
+
+# Information Retrieval & Baseline
+rank-bm25>=0.2.2
+datasets>=2.18.0
+pandas>=2.0.0
+numpy
+
+# Interactive Web UI
+streamlit>=1.35.0
