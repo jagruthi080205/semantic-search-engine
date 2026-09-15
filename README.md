@@ -1,79 +1,74 @@
-# Semantic Search Engine using Dense Embeddings & Vector Database
+# 🔍 Neural Semantic Search Engine
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![ChromaDB](https://img.shields.io/badge/VectorDB-ChromaDB-purple.svg)](https://www.trychroma.com/)
-[![Sentence-Transformers](https://img.shields.io/badge/Embeddings-Sentence--Transformers-yellow.svg)](https://www.sbert.net/)
-[![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red.svg)](https://streamlit.io/)
+[![Live App](https://img.shields.io/badge/Streamlit_App-Live_Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://semantic-search-engine-7nmvxzhi6snwef8csdrkwk9.streamlit.app)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![ChromaDB](https://img.shields.io/badge/Vector_DB-ChromaDB-6A0DAD?style=for-the-badge&logo=databricks&logoColor=white)](https://www.trychroma.com/)
+[![HuggingFace](https://img.shields.io/badge/Embeddings-Sentence--Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://www.sbert.net/)
 
-A complete Information Retrieval (IR) system implementing **Dense Vector Embeddings**, **Vector Database indexing (ChromaDB)**, **Traditional BM25 Lexical Baseline**, and **Hybrid Search (Reciprocal Rank Fusion)** with an interactive Streamlit UI.
+> **A high-performance Information Retrieval (IR) system implementing Dense Neural Vector Embeddings, ChromaDB (HNSW Indexing), BM25 Lexical Baseline, and Hybrid Search via Reciprocal Rank Fusion (RRF).**
 
 ---
 
-## 📌 Project Overview
+### 🌐 **Live Web Application**
+👉 **[Click Here to Launch Live Semantic Search Demo](https://semantic-search-engine-7nmvxzhi6snwef8csdrkwk9.streamlit.app)**
 
-Traditional search systems (e.g. TF-IDF / BM25) match exact keywords. If a user queries *"preventing stroke and cardiac arrest"*, documents mentioning *"cardiovascular health and blood pressure diet"* might get low relevance scores due to lack of lexical overlap.
+---
+
+## 📌 Problem Statement & Solution
+
+Traditional search engines (like TF-IDF or BM25) rely purely on **lexical keyword matching**. If a user searches for *"preventing heart disease and stroke"*, relevant documents using scientific phrasing like *"cardiovascular wellness, atherosclerosis, and hypertension"* often receive low rankings due to lack of lexical overlap (the *vocabulary mismatch problem*).
 
 **This project implements Neural Semantic Search**:
-- Text is converted into **384-dimensional dense vectors** via Transformer models (`all-MiniLM-L6-v2`).
-- Vectors are indexed into **ChromaDB** using **Hierarchical Navigable Small World (HNSW)** graphs.
-- Real-time search queries compute **Cosine Similarity** to retrieve conceptually related documents in milliseconds.
-- Hybrid fusion merges BM25 keyword matching with Dense Vectors via **Reciprocal Rank Fusion (RRF)**.
+- Text is transformed into **384-dimensional dense vectors** via `sentence-transformers/all-MiniLM-L6-v2`.
+- Embeddings are indexed in **ChromaDB** using **Hierarchical Navigable Small World (HNSW)** graph indexing.
+- Search queries compute **Cosine Similarity** to retrieve conceptually related documents in sub-25 milliseconds.
+- Integrates a **Hybrid Retrieval Engine** combining BM25 keyword matching with Dense Vectors via **Reciprocal Rank Fusion (RRF)**.
 
 ---
 
 ## 🏛️ System Architecture
 
 ```
-User Query ("neural network learning")
-    │
-    ├───────────► BM25 Tokenizer ───────► Sparse Lexical Scores
-    │
-    └───────────► Transformer Encoder ──► 384-d Vector ──► ChromaDB (HNSW) ──► Dense Cosine Scores
-                                                                                  │
-                                                                                  ▼
-                                                                      Reciprocal Rank Fusion (RRF)
-                                                                                  │
-                                                                                  ▼
-                                                                       Top-K Ranked Results
+                     User Natural Language Query
+                                  │
+         ┌────────────────────────┴────────────────────────┐
+         ▼                                                 ▼
+   BM25 Lexical Tokenizer                         Transformer Encoder
+(Term Frequency / Inverse Doc Freq)              (`all-MiniLM-L6-v2` 384-d vector)
+         │                                                 │
+         ▼                                                 ▼
+   BM25 Scores                                      ChromaDB (HNSW)
+(Exact Keyword Matches)                        (Cosine Similarity Vectors)
+         │                                                 │
+         └────────────────────────┬────────────────────────┘
+                                  ▼
+                    Reciprocal Rank Fusion (RRF)
+                                  │
+                                  ▼
+                    Top-K Ranked Hybrid Results
 ```
 
 ---
 
-## 🚀 Quick Start Guide
+## 🧮 Theoretical Background
 
-### 1. Installation
-```powershell
-pip install -r requirements.txt
-```
+### 1. Cosine Similarity in Dense Vector Space
+$$\text{Cosine Similarity}(u, v) = \frac{u \cdot v}{\|u\| \|v\|}$$
+Because embeddings are $L_2$-normalized ($\|u\| = 1$), cosine similarity simplifies directly to the dot product $u \cdot v$, enabling fast matrix multiplication during retrieval.
 
-### 2. Download Dataset & Prepare Index
-```powershell
-# 1. Fetch data
-python src/data_loader.py
-
-# 2. Build ChromaDB Vector Index
-python src/vector_store.py
-```
-
-### 3. Run the Evaluation Benchmark
-```powershell
-python src/evaluate.py
-```
-
-### 4. Launch the Web Application
-```powershell
-streamlit run app.py
-```
+### 2. Reciprocal Rank Fusion (RRF)
+$$\text{RRF\_Score}(d) = \sum_{m \in \{\text{Dense}, \text{BM25}\}} \frac{1}{k + \text{rank}_m(d)}$$
+Where $k = 60$ is a rank smoothing constant. RRF merges multiple ranking systems without requiring calibration or normalization of disparate raw score scales.
 
 ---
 
-## 📊 Evaluation & Comparative Study
+## 📊 Evaluation & Comparative Analysis
 
-| Retrieval Approach | Technique | Strengths | Failure Modes |
+| Retrieval Method | Technique | Strengths | Failure Modes |
 | :--- | :--- | :--- | :--- |
-| **BM25 (Baseline)** | Term Frequency & IDF | Exact acronyms, part numbers, fast | Vocabulary mismatch / synonyms |
-| **Dense Semantic** | `all-MiniLM-L6-v2` + ChromaDB | Concept understanding, paraphrase matching | Rare proper nouns, out-of-domain words |
-| **Hybrid Search** | Reciprocal Rank Fusion (RRF) | Best of both worlds (robust & contextual) | Minor overhead computing both scores |
+| **BM25 (Baseline)** | TF-IDF Lexical Matching | Exact acronyms, part numbers, fast | Synonymy & Vocabulary mismatch |
+| **Dense Semantic** | `all-MiniLM-L6-v2` + ChromaDB | Paraphrases, conceptual understanding | Rare proper nouns, out-of-domain terms |
+| **Hybrid Search (RRF)** | Reciprocal Rank Fusion | Best of both worlds (robust & contextual) | Minor overhead computing both scores |
 
 ---
 
@@ -81,16 +76,47 @@ streamlit run app.py
 
 ```
 semantic-search-engine/
-├── data/                      # Local vector database storage & document corpus
-│   ├── raw_documents.csv      # Extracted documents
-│   └── chroma_db/             # Persistent ChromaDB embeddings
-├── src/
-│   ├── data_loader.py         # Data download & parsing
-│   ├── vector_store.py        # Sentence-Transformer & ChromaDB pipeline
-│   ├── bm25_search.py         # BM25 lexical keyword baseline
-│   ├── hybrid_search.py       # Hybrid retrieval (Dense + Sparse via RRF)
-│   └── evaluate.py            # IR Evaluation metrics (MRR@K, Latency)
-├── app.py                     # Streamlit web search dashboard
+├── app.py                     # Interactive Streamlit Web Search Dashboard
 ├── requirements.txt           # Python dependencies
-└── README.md                  # Project documentation
+├── README.md                  # Project documentation & Architecture
+├── data/                      # Persistent storage
+│   ├── raw_documents.csv      # Processed corpus dataset
+│   └── chroma_db/             # ChromaDB HNSW vector index
+└── src/
+    ├── __init__.py
+    ├── data_loader.py         # Data download & document chunking pipeline
+    ├── vector_store.py        # Sentence-Transformer & ChromaDB pipeline
+    ├── bm25_search.py         # BM25 lexical keyword baseline
+    ├── hybrid_search.py       # Hybrid retrieval (Dense + Sparse via RRF)
+    └── evaluate.py            # Information retrieval evaluation benchmark (MRR@K, Latency)
 ```
+
+---
+
+## 🚀 Local Installation & Setup
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/jagruthi080205/semantic-search-engine.git
+cd semantic-search-engine
+```
+
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the Streamlit Application
+```bash
+streamlit run app.py
+```
+
+### 4. Run the Evaluation Benchmark
+```bash
+python src/evaluate.py
+```
+
+---
+
+## 👥 Author
+- **Jagruthi** - [GitHub Profile](https://github.com/jagruthi080205)
