@@ -1,6 +1,6 @@
 # 🔍 Neural Semantic Search Engine
 
-[![Live App](https://img.shields.io/badge/Streamlit_App-Live_Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://semantic-search-engine-7nmvxzhi6snwef8csdrkwk9.streamlit.app)
+[![Live App](https://img.shields.io/badge/Streamlit_App-Live_Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://semantic-search-engine-7nmvxzhi6snwef8csrkwk9.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![ChromaDB](https://img.shields.io/badge/Vector_DB-ChromaDB-6A0DAD?style=for-the-badge&logo=databricks&logoColor=white)](https://www.trychroma.com/)
 [![HuggingFace](https://img.shields.io/badge/Embeddings-Sentence--Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://www.sbert.net/)
@@ -10,7 +10,7 @@
 ---
 
 ### 🌐 **Live Web Application**
-👉 **[Click Here to Launch Live Semantic Search Demo](https://semantic-search-engine-7nmvxzhi6snwef8csdrkwk9.streamlit.app)**
+👉 **[Click Here to Launch Live Semantic Search Demo](https://semantic-search-engine-7nmvxzhi6snwef8csrkwk9.streamlit.app/)**
 
 ---
 
