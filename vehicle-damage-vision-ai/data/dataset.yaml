@@ -1,0 +1,12 @@
+# Vehicle Damage Detection Dataset (YOLOv8 Format)
+path: C:/Users/jagru/.gemini/antigravity-ide/scratch/semantic-search-engine/vehicle-damage-vision-ai/data
+train: ./data/samples
+val: ./data/samples
+
+# Classes
+names:
+  0: dent
+  1: scratch
+  2: broken_glass
+  3: broken_lamp
+  4: flat_tire
