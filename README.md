@@ -10,7 +10,7 @@
 ---
 
 ### 🌐 **Live Web Application**
-👉 **[Click Here to Launch Live Semantic Search Demo](https://semantic-search-engine-7nmvxzhi6snwef8csrkwk9.streamlit.app/)**
+👉https://ecg-cardiac-anomaly-ai-g7pnvgbgpdwdjba4cyzpvy.streamlit.app/
 
 ---
 
