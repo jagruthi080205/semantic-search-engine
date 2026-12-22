@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-12-22 07:22:29 UTC",
+    "dataset": "BeIR/scifact (subset)",
+    "split": "test",
+    "corpus_size": 1200,
+    "num_eval_queries": 87,
+    "candidate_pool": 30,
+    "dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "rrf_k": 60
+  },
+  "summaries": [
+    {
+      "pipeline": "BM25 (Lexical)",
+      "num_queries": 87,
+      "recall@5": 0.8506,
+      "recall@10": 0.8736,
+      "mrr@10": 0.7502,
+      "ndcg@10": 0.7803,
+      "hit@1": 0.6897,
+      "hit@10": 0.8736,
+      "latency_p50_ms": 3.07,
+      "latency_p95_ms": 5.32,
+      "latency_mean_ms": 3.31
+    },
+    {
+      "pipeline": "Dense (all-MiniLM-L6-v2)",
+      "num_queries": 87,
+      "recall@5": 0.8218,
+      "recall@10": 0.8391,
+      "mrr@10": 0.6973,
+      "ndcg@10": 0.7331,
+      "hit@1": 0.5977,
+      "hit@10": 0.8391,
+      "latency_p50_ms": 12.37,
+      "latency_p95_ms": 20.8,
+      "latency_mean_ms": 13.09
+    },
+    {
+      "pipeline": "Hybrid RRF (k=60)",
+      "num_queries": 87,
+      "recall@5": 0.8736,
+      "recall@10": 0.931,
+      "mrr@10": 0.741,
+      "ndcg@10": 0.7864,
+      "hit@1": 0.6437,
+      "hit@10": 0.931,
+      "latency_p50_ms": 19.7,
+      "latency_p95_ms": 25.63,
+      "latency_mean_ms": 20.42
+    },
+    {
+      "pipeline": "Hybrid RRF + Reranker",
+      "num_queries": 87,
+      "recall@5": 0.8046,
+      "recall@10": 0.908,
+      "mrr@10": 0.6993,
+      "ndcg@10": 0.7489,
+      "hit@1": 0.5977,
+      "hit@10": 0.908,
+      "latency_p50_ms": 1295.76,
+      "latency_p95_ms": 1520.74,
+      "latency_mean_ms": 1307.99
+    }
+  ],
+  "analysis": {
+    "rescued_cases": [
+      {
+        "query_id": "1241",
+        "query": "The myocardial lineage develops from cardiac progenitors of mesodermal origin.",
+        "relevant_doc_id": "4427392",
+        "relevant_title": "Human cardiovascular progenitor cells develop from a KDR+ embryonic-stem-cell-derived population",
+        "bm25_rank": null,
+        "dense_rank": 1,
+        "hybrid_rank": null,
+        "rerank_rank": 1,
+        "best_single_rank": 1,
+        "gain_vs_hybrid": 98
+      },
+      {
+        "query_id": "834",
+        "query": "NOX2-independent pathways can generate peroxynitrite by reacting with nitrogen intermediates.",
+        "relevant_doc_id": "5483793",
+        "relevant_title": "Altered recognition of antigen is a mechanism of CD8+ T cell tolerance in cancer",
+        "bm25_rank": 3,
+        "dense_rank": null,
+        "hybrid_rank": 7,
+        "rerank_rank": 2,
+        "best_single_rank": 3,
+        "gain_vs_hybrid": 5
+      },
+      {
+        "query_id": "873",
+        "query": "Obesity is determined solely by environmental factors.",
+        "relevant_doc_id": "1180972",
+        "relevant_title": "Genetics of obesity in adult adoptees and their biological siblings.",
+        "bm25_rank": null,
+        "dense_rank": 2,
+        "hybrid_rank": 6,
+        "rerank_rank": 2,
+        "best_single_rank": 2,
+        "gain_vs_hybrid": 4
+      },
+      {
+        "query_id": "913",
+        "query": "PPAR-RXRs are inhibited by PPAR ligands.",
+        "relevant_doc_id": "3203590",
+        "relevant_title": "Unique response pathways are established by allosteric interactions among nuclear hormone receptors",
+        "bm25_rank": null,
+        "dense_rank": 2,
+        "hybrid_rank": 5,
+        "rerank_rank": 2,
+        "best_single_rank": 2,
+        "gain_vs_hybrid": 3
+      },
+      {
+        "query_id": "1368",
+        "query": "Vitamin D deficiency effects the term of delivery.",
+        "relevant_doc_id": "2425364",
+        "relevant_title": "Association between maternal serum 25-hydroxyvitamin D level and pregnancy and neonatal outcomes: systematic review and meta-analysis of observational studies.",
+        "bm25_rank": 5,
+        "dense_rank": 3,
+        "hybrid_rank": 5,
+        "rerank_rank": 2,
+        "best_single_rank": 3,
+        "gain_vs_hybrid": 3
+      }
+    ],
+    "failure_cases": [
+      {
+        "query_id": "619",
+        "query": "Increased vessel density along with a reduction in fibrosis decreases the efficacy of chemotherapy treatments.",
+        "relevant_doc_id": "2565138",
+        "relevant_title": "Hyaluronan impairs vascular function and drug delivery in a mouse model of pancreatic cancer",
+        "bm25_rank": null,
+        "dense_rank": null,
+        "hybrid_rank": null,
+        "rerank_rank": null,
+        "predicted_top1_id": "1171121",
+        "predicted_top1_title": "Microvessel Density and Status of p53 Protein as Potential Prognostic Factors for Adjuvant Anthracycline Chemotherapy in Retrospective Analysis of Early Breast Cancer Patients Group"
+      },
+      {
+        "query_id": "660",
+        "query": "Ivermectin is used to treat onchocerciasis.",
+        "relevant_doc_id": "1215116",
+        "relevant_title": "\u201cRapid-Impact Interventions\u201d: How a Policy of Integrated Control for Africa's Neglected Tropical Diseases Could Benefit the Poor",
+        "bm25_rank": 2,
+        "dense_rank": null,
+        "hybrid_rank": 6,
+        "rerank_rank": null,
+        "predicted_top1_id": "5402581",
+        "predicted_top1_title": "Risk of death with atypical antipsychotic drug treatment for dementia: meta-analysis of randomized placebo-controlled trials."
+      },
+      {
+        "query_id": "768",
+        "query": "Mercaptopurine is anabolized into the inactive methylmercaptopurine by thiopurine methyltrasnferase (TPMT).",
+        "relevant_doc_id": "6421792",
+        "relevant_title": "Activating mutations in the NT5C2 nucleotidase gene drive chemotherapy resistance in relapsed ALL",
+        "bm25_rank": 6,
+        "dense_rank": null,
+        "hybrid_rank": 2,
+        "rerank_rank": null,
+        "predicted_top1_id": "1373287",
+        "predicted_top1_title": "Prognostic importance of 6-mercaptopurine dose intensity in acute lymphoblastic leukemia."
+      },
+      {
+        "query_id": "830",
+        "query": "NF2 (Merlin) causes phosphorylation and subsequent cytoplasmic sequestration of YAP in Drosophila by activating LATS1/2 kinases.",
+        "relevant_doc_id": "1897324",
+        "relevant_title": "A genetic screen identifies an LKB1\u2013MARK signalling axis controlling the Hippo\u2013YAP pathway",
+        "bm25_rank": 4,
+        "dense_rank": 10,
+        "hybrid_rank": 5,
+        "rerank_rank": null,
+        "predicted_top1_id": "1964163",
+        "predicted_top1_title": "Brain-Specific Phosphorylation of MeCP2 Regulates Activity-Dependent Bdnf Transcription, Dendritic Growth, and Spine Maturation"
+      },
+      {
+        "query_id": "831",
+        "query": "NF2 (Merlin) prevents phosphorylation and subsequent cytoplasmic sequestration of YAP in Drosophila.",
+        "relevant_doc_id": "1897324",
+        "relevant_title": "A genetic screen identifies an LKB1\u2013MARK signalling axis controlling the Hippo\u2013YAP pathway",
+        "bm25_rank": 5,
+        "dense_rank": null,
+        "hybrid_rank": null,
+        "rerank_rank": null,
+        "predicted_top1_id": "4324278",
+        "predicted_top1_title": "The TOR signalling pathway controls nuclear localization of nutrient-regulated transcription factors."
+      }
+    ],
+    "total_failures": 8
+  }
+}

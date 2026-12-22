@@ -1,22 +1,19 @@
-import os
-import sys
-import time
-from typing import List, Dict, Any, Tuple
-import pandas as pd
+from __future__ import annotations
 
-try:
-    from .vector_store import VectorSearchEngine
+import time
+from typing import TYPE_CHECKING, Any, Dict, List, Tuple
+
+if TYPE_CHECKING:
     from .bm25_search import BM25SearchEngine
-except ImportError:
-    from vector_store import VectorSearchEngine
-    from bm25_search import BM25SearchEngine
+    from .vector_store import VectorSearchEngine
+
 
 class HybridSearchEngine:
     """
     Hybrid Search combining Dense Embeddings (ChromaDB) and Sparse Lexical (BM25)
     using Reciprocal Rank Fusion (RRF).
     """
-    def __init__(self, vector_engine: VectorSearchEngine, bm25_engine: BM25SearchEngine, rrf_k: int = 60):
+    def __init__(self, vector_engine: Any, bm25_engine: Any, rrf_k: int = 60):
         self.vector_engine = vector_engine
         self.bm25_engine = bm25_engine
         self.rrf_k = rrf_k
